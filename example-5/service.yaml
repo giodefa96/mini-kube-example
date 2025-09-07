@@ -1,0 +1,32 @@
+# Webapp Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: sample-webapp
+  labels:
+    app: sample-webapp
+spec:
+  type: ClusterIP
+  selector:
+    app: sample-webapp
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+# PostgreSQL Service (adjust selector to match your DB Deployment/StatefulSet labels)
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgresql
+  labels:
+    app: postgresql
+spec:
+  type: ClusterIP
+  selector:
+    app: postgresql
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
